@@ -1,0 +1,11 @@
+/* WP Rescue admin styles. */
+.dwr-wrap h2 { margin-top: 2em; }
+.dwr-badge {
+	display: inline-block; padding: 2px 10px; border-radius: 999px;
+	font-size: 12px; font-weight: 600; line-height: 1.6;
+}
+.dwr-badge-pass { background: #d7f0dd; color: #14532d; }
+.dwr-badge-warn { background: #fdeec9; color: #713f12; }
+.dwr-log-table code { word-break: break-all; }
+.dwr-clear-form { margin-top: 12px; }
+.dwr-speed-table th { width: 220px; text-align: left; }

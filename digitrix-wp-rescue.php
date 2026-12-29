@@ -30,16 +30,6 @@ require_once DWR_PLUGIN_DIR . 'includes/class-dwr-health.php';
 require_once DWR_PLUGIN_DIR . 'includes/class-dwr-admin.php';
 
 /**
- * Load the plugin text domain for translations.
- *
- * @return void
- */
-function dwr_load_textdomain() {
-	load_plugin_textdomain( 'digitrix-wp-rescue', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
-}
-add_action( 'plugins_loaded', 'dwr_load_textdomain', 1 );
-
-/**
  * Bootstrap the plugin.
  *
  * The logger is registered as early as possible so its shutdown handler

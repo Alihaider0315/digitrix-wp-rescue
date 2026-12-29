@@ -1,6 +1,6 @@
 <?php
 /**
- * Site health checklist for WP Rescue.
+ * Site health checklist for Digitrix Site Rescue.
  *
  * Every check reports only facts read from the current site — no scores
  * are invented and no external services are called.
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Builds the health and speed information shown on the WP Rescue page.
+ * Builds the health and speed information shown on the Digitrix Site Rescue page.
  */
 class DWR_Health {
 
@@ -45,10 +45,10 @@ class DWR_Health {
 		$recommended = '8.0';
 
 		return array(
-			'label'  => __( 'PHP version', 'digitrix-wp-rescue' ),
+			'label'  => __( 'PHP version', 'digitrix-site-rescue' ),
 			'status' => version_compare( $version, $recommended, '>=' ) ? 'pass' : 'warn',
 			'detail' => $version,
-			'help'   => __( 'WordPress runs faster and more safely on PHP 8.0 or newer. Ask your host to upgrade if you are below that.', 'digitrix-wp-rescue' ),
+			'help'   => __( 'WordPress runs faster and more safely on PHP 8.0 or newer. Ask your host to upgrade if you are below that.', 'digitrix-site-rescue' ),
 		);
 	}
 
@@ -74,16 +74,16 @@ class DWR_Health {
 		}
 
 		return array(
-			'label'  => __( 'WordPress version', 'digitrix-wp-rescue' ),
+			'label'  => __( 'WordPress version', 'digitrix-site-rescue' ),
 			'status' => $has_new ? 'warn' : 'pass',
 			'detail' => $has_new
 				? sprintf(
 					/* translators: %s: installed WordPress version. */
-					__( '%s (an update is available)', 'digitrix-wp-rescue' ),
+					__( '%s (an update is available)', 'digitrix-site-rescue' ),
 					$detail
 				)
 				: $detail,
-			'help'   => __( 'Keeping WordPress up to date fixes security issues. If an update is listed here, back up first, then update from Dashboard → Updates.', 'digitrix-wp-rescue' ),
+			'help'   => __( 'Keeping WordPress up to date fixes security issues. If an update is listed here, back up first, then update from Dashboard → Updates.', 'digitrix-site-rescue' ),
 		);
 	}
 
@@ -98,10 +98,10 @@ class DWR_Health {
 		$minimum     = 128 * MB_IN_BYTES;
 
 		return array(
-			'label'  => __( 'Memory limit', 'digitrix-wp-rescue' ),
+			'label'  => __( 'Memory limit', 'digitrix-site-rescue' ),
 			'status' => ( $limit_bytes >= $minimum || -1 === $limit_bytes ) ? 'pass' : 'warn',
 			'detail' => (string) $limit,
-			'help'   => __( 'Low memory is a common cause of "critical error" crashes. 128M or more is a healthy minimum for most sites.', 'digitrix-wp-rescue' ),
+			'help'   => __( 'Low memory is a common cause of "critical error" crashes. 128M or more is a healthy minimum for most sites.', 'digitrix-site-rescue' ),
 		);
 	}
 
@@ -115,14 +115,14 @@ class DWR_Health {
 		$display = defined( 'WP_DEBUG_DISPLAY' ) && WP_DEBUG_DISPLAY;
 
 		return array(
-			'label'  => __( 'Debug mode (WP_DEBUG)', 'digitrix-wp-rescue' ),
+			'label'  => __( 'Debug mode (WP_DEBUG)', 'digitrix-site-rescue' ),
 			'status' => ( $enabled && $display ) ? 'warn' : 'pass',
 			'detail' => $enabled
 				? ( $display
-					? __( 'On, and errors are shown to visitors', 'digitrix-wp-rescue' )
-					: __( 'On, errors hidden from visitors', 'digitrix-wp-rescue' ) )
-				: __( 'Off', 'digitrix-wp-rescue' ),
-			'help'   => __( 'Debug mode helps developers find problems, but errors should not be shown to visitors on a live site (WP_DEBUG_DISPLAY should be off).', 'digitrix-wp-rescue' ),
+					? __( 'On, and errors are shown to visitors', 'digitrix-site-rescue' )
+					: __( 'On, errors hidden from visitors', 'digitrix-site-rescue' ) )
+				: __( 'Off', 'digitrix-site-rescue' ),
+			'help'   => __( 'Debug mode helps developers find problems, but errors should not be shown to visitors on a live site (WP_DEBUG_DISPLAY should be off).', 'digitrix-site-rescue' ),
 		);
 	}
 
@@ -135,10 +135,10 @@ class DWR_Health {
 		$structure = (string) get_option( 'permalink_structure', '' );
 
 		return array(
-			'label'  => __( 'Permalink structure', 'digitrix-wp-rescue' ),
+			'label'  => __( 'Permalink structure', 'digitrix-site-rescue' ),
 			'status' => '' !== $structure ? 'pass' : 'warn',
-			'detail' => '' !== $structure ? $structure : __( 'Plain (?p=123)', 'digitrix-wp-rescue' ),
-			'help'   => __( 'A readable structure such as /%postname%/ is better for visitors and search engines than plain ?p=123 links.', 'digitrix-wp-rescue' ),
+			'detail' => '' !== $structure ? $structure : __( 'Plain (?p=123)', 'digitrix-site-rescue' ),
+			'help'   => __( 'A readable structure such as /%postname%/ is better for visitors and search engines than plain ?p=123 links.', 'digitrix-site-rescue' ),
 		);
 	}
 
@@ -151,12 +151,12 @@ class DWR_Health {
 		$using = function_exists( 'wp_using_ext_object_cache' ) ? wp_using_ext_object_cache() : false;
 
 		return array(
-			'label'  => __( 'Persistent object cache', 'digitrix-wp-rescue' ),
+			'label'  => __( 'Persistent object cache', 'digitrix-site-rescue' ),
 			'status' => $using ? 'pass' : 'warn',
 			'detail' => $using
-				? __( 'In use', 'digitrix-wp-rescue' )
-				: __( 'Not detected', 'digitrix-wp-rescue' ),
-			'help'   => __( 'A persistent object cache (such as Redis or Memcached, if your host offers it) can make busy sites noticeably faster. It is optional for small sites.', 'digitrix-wp-rescue' ),
+				? __( 'In use', 'digitrix-site-rescue' )
+				: __( 'Not detected', 'digitrix-site-rescue' ),
+			'help'   => __( 'A persistent object cache (such as Redis or Memcached, if your host offers it) can make busy sites noticeably faster. It is optional for small sites.', 'digitrix-site-rescue' ),
 		);
 	}
 
@@ -170,14 +170,14 @@ class DWR_Health {
 		$count = is_array( $sizes ) ? count( $sizes ) : 0;
 
 		return array(
-			'label'  => __( 'Registered image sizes', 'digitrix-wp-rescue' ),
+			'label'  => __( 'Registered image sizes', 'digitrix-site-rescue' ),
 			'status' => 'pass',
 			'detail' => sprintf(
 				/* translators: %d: number of registered image sizes. */
-				__( '%d sizes registered', 'digitrix-wp-rescue' ),
+				__( '%d sizes registered', 'digitrix-site-rescue' ),
 				$count
 			),
-			'help'   => __( 'Every registered size creates an extra copy of each uploaded image. This is information only — many sizes are normal for themes and WooCommerce.', 'digitrix-wp-rescue' ),
+			'help'   => __( 'Every registered size creates an extra copy of each uploaded image. This is information only — many sizes are normal for themes and WooCommerce.', 'digitrix-site-rescue' ),
 		);
 	}
 
@@ -201,18 +201,18 @@ class DWR_Health {
 
 		return array(
 			array(
-				'label'  => __( 'Active plugins', 'digitrix-wp-rescue' ),
+				'label'  => __( 'Active plugins', 'digitrix-site-rescue' ),
 				'detail' => (string) $plugin_count,
 			),
 			array(
-				'label'  => __( 'Active theme', 'digitrix-wp-rescue' ),
-				'detail' => $theme ? $theme->get( 'Name' ) . ' ' . $theme->get( 'Version' ) : __( 'Unknown', 'digitrix-wp-rescue' ),
+				'label'  => __( 'Active theme', 'digitrix-site-rescue' ),
+				'detail' => $theme ? $theme->get( 'Name' ) . ' ' . $theme->get( 'Version' ) : __( 'Unknown', 'digitrix-site-rescue' ),
 			),
 			array(
-				'label'  => __( 'Persistent object cache', 'digitrix-wp-rescue' ),
+				'label'  => __( 'Persistent object cache', 'digitrix-site-rescue' ),
 				'detail' => ( function_exists( 'wp_using_ext_object_cache' ) && wp_using_ext_object_cache() )
-					? __( 'In use', 'digitrix-wp-rescue' )
-					: __( 'Not detected', 'digitrix-wp-rescue' ),
+					? __( 'In use', 'digitrix-site-rescue' )
+					: __( 'Not detected', 'digitrix-site-rescue' ),
 			),
 		);
 	}

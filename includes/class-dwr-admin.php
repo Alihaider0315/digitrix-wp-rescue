@@ -1,6 +1,6 @@
 <?php
 /**
- * Admin UI for WP Rescue: Tools page, notice and dashboard widget.
+ * Admin UI for Digitrix Site Rescue: Tools page, notice and dashboard widget.
  *
  * @package DigitrixWpRescue
  */
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Renders the WP Rescue admin page and alerts administrators to new fatals.
+ * Renders the Digitrix Site Rescue admin page and alerts administrators to new fatals.
  */
 class DWR_Admin {
 
@@ -58,8 +58,8 @@ class DWR_Admin {
 	 */
 	public function register_menu() {
 		add_management_page(
-			__( 'WP Rescue', 'digitrix-wp-rescue' ),
-			__( 'WP Rescue', 'digitrix-wp-rescue' ),
+			__( 'Digitrix Site Rescue', 'digitrix-site-rescue' ),
+			__( 'Digitrix Site Rescue', 'digitrix-site-rescue' ),
 			'manage_options',
 			'dwr-rescue',
 			array( $this, 'render_page' )
@@ -67,7 +67,7 @@ class DWR_Admin {
 	}
 
 	/**
-	 * Enqueue admin styles on the WP Rescue page and dashboard only.
+	 * Enqueue admin styles on the Digitrix Site Rescue page and dashboard only.
 	 *
 	 * @param string $hook Current admin page hook.
 	 * @return void
@@ -108,13 +108,13 @@ class DWR_Admin {
 			$settings['logging_enabled'] = $enabled;
 			update_option( DWR_Logger::SETTINGS_OPTION, $settings );
 
-			add_settings_error( 'dwr', 'dwr_saved', __( 'Settings saved.', 'digitrix-wp-rescue' ), 'updated' );
+			add_settings_error( 'dwr', 'dwr_saved', __( 'Settings saved.', 'digitrix-site-rescue' ), 'updated' );
 		}
 
 		if ( 'clear_log' === $action ) {
 			check_admin_referer( 'dwr_clear_log' );
 			DWR_Logger::clear_log();
-			add_settings_error( 'dwr', 'dwr_cleared', __( 'Error log cleared.', 'digitrix-wp-rescue' ), 'updated' );
+			add_settings_error( 'dwr', 'dwr_cleared', __( 'Error log cleared.', 'digitrix-site-rescue' ), 'updated' );
 		}
 	}
 
@@ -150,7 +150,7 @@ class DWR_Admin {
 
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 		if ( $screen && 'tools_page_dwr-rescue' === $screen->id ) {
-			return; // Already on the WP Rescue page.
+			return; // Already on the Digitrix Site Rescue page.
 		}
 
 		$recent = $this->get_recent_entries();
@@ -163,16 +163,16 @@ class DWR_Admin {
 		?>
 		<div class="notice notice-error">
 			<p>
-				<strong><?php echo esc_html__( 'WP Rescue:', 'digitrix-wp-rescue' ); ?></strong>
+				<strong><?php echo esc_html__( 'Digitrix Site Rescue:', 'digitrix-site-rescue' ); ?></strong>
 				<?php
 				printf(
 					/* translators: 1: number of recent fatal errors, 2: source of the latest error. */
-					esc_html__( '%1$d critical (fatal) error(s) were logged in the last 24 hours. Latest source: %2$s.', 'digitrix-wp-rescue' ),
+					esc_html__( '%1$d critical (fatal) error(s) were logged in the last 24 hours. Latest source: %2$s.', 'digitrix-site-rescue' ),
 					count( $recent ),
 					esc_html( isset( $latest['source'] ) ? (string) $latest['source'] : '' )
 				);
 				?>
-				<a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html__( 'View details in WP Rescue', 'digitrix-wp-rescue' ); ?></a>
+				<a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html__( 'View details in Digitrix Site Rescue', 'digitrix-site-rescue' ); ?></a>
 			</p>
 		</div>
 		<?php
@@ -189,7 +189,7 @@ class DWR_Admin {
 		}
 		wp_add_dashboard_widget(
 			'dwr_dashboard_widget',
-			__( 'WP Rescue — Critical Errors', 'digitrix-wp-rescue' ),
+			__( 'Digitrix Site Rescue — Critical Errors', 'digitrix-site-rescue' ),
 			array( $this, 'render_dashboard_widget' )
 		);
 	}
@@ -203,7 +203,7 @@ class DWR_Admin {
 		$recent = $this->get_recent_entries();
 
 		if ( empty( $recent ) ) {
-			echo '<p>' . esc_html__( 'No critical errors logged in the last 24 hours. Good news.', 'digitrix-wp-rescue' ) . '</p>';
+			echo '<p>' . esc_html__( 'No critical errors logged in the last 24 hours. Good news.', 'digitrix-site-rescue' ) . '</p>';
 			return;
 		}
 
@@ -213,7 +213,7 @@ class DWR_Admin {
 			esc_html(
 				sprintf(
 					/* translators: %d: number of recent fatal errors. */
-					__( '%d critical error(s) in the last 24 hours.', 'digitrix-wp-rescue' ),
+					__( '%d critical error(s) in the last 24 hours.', 'digitrix-site-rescue' ),
 					count( $recent )
 				)
 			),
@@ -222,19 +222,19 @@ class DWR_Admin {
 		printf(
 			'<p><a href="%1$s">%2$s</a></p>',
 			esc_url( admin_url( 'tools.php?page=dwr-rescue' ) ),
-			esc_html__( 'Open WP Rescue for details', 'digitrix-wp-rescue' )
+			esc_html__( 'Open Digitrix Site Rescue for details', 'digitrix-site-rescue' )
 		);
 	}
 
 	/**
-	 * Render the main WP Rescue page: error log, health checklist,
+	 * Render the main Digitrix Site Rescue page: error log, health checklist,
 	 * speed info and settings.
 	 *
 	 * @return void
 	 */
 	public function render_page() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'digitrix-wp-rescue' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'digitrix-site-rescue' ) );
 		}
 
 		$entries         = array_reverse( DWR_Logger::get_entries() );
@@ -243,25 +243,25 @@ class DWR_Admin {
 		$logging_enabled = DWR_Logger::is_logging_enabled();
 		?>
 		<div class="wrap dwr-wrap">
-			<h1><?php echo esc_html__( 'WP Rescue — Critical Error Log & Site Health Guard', 'digitrix-wp-rescue' ); ?></h1>
+			<h1><?php echo esc_html__( 'Digitrix Site Rescue — Critical Error Log & Health Guard', 'digitrix-site-rescue' ); ?></h1>
 
 			<?php settings_errors( 'dwr' ); ?>
 
-			<h2><?php echo esc_html__( 'Recent critical errors', 'digitrix-wp-rescue' ); ?></h2>
+			<h2><?php echo esc_html__( 'Recent critical errors', 'digitrix-site-rescue' ); ?></h2>
 			<p>
-				<?php echo esc_html__( 'These are fatal PHP errors that stopped a page from loading — the errors behind the "There has been a critical error on this website" message. WP Rescue keeps the last 50.', 'digitrix-wp-rescue' ); ?>
+				<?php echo esc_html__( 'These are fatal PHP errors that stopped a page from loading — the errors behind the "There has been a critical error on this website" message. Digitrix Site Rescue keeps the last 50.', 'digitrix-site-rescue' ); ?>
 			</p>
 
 			<?php if ( empty( $entries ) ) : ?>
-				<p><?php echo esc_html__( 'No critical errors have been logged yet.', 'digitrix-wp-rescue' ); ?></p>
+				<p><?php echo esc_html__( 'No critical errors have been logged yet.', 'digitrix-site-rescue' ); ?></p>
 			<?php else : ?>
 				<table class="widefat striped dwr-log-table">
 					<thead>
 						<tr>
-							<th><?php echo esc_html__( 'When', 'digitrix-wp-rescue' ); ?></th>
-							<th><?php echo esc_html__( 'What happened', 'digitrix-wp-rescue' ); ?></th>
-							<th><?php echo esc_html__( 'Source', 'digitrix-wp-rescue' ); ?></th>
-							<th><?php echo esc_html__( 'File & line', 'digitrix-wp-rescue' ); ?></th>
+							<th><?php echo esc_html__( 'When', 'digitrix-site-rescue' ); ?></th>
+							<th><?php echo esc_html__( 'What happened', 'digitrix-site-rescue' ); ?></th>
+							<th><?php echo esc_html__( 'Source', 'digitrix-site-rescue' ); ?></th>
+							<th><?php echo esc_html__( 'File & line', 'digitrix-site-rescue' ); ?></th>
 						</tr>
 					</thead>
 					<tbody>
@@ -288,7 +288,7 @@ class DWR_Admin {
 										<?php
 										printf(
 											/* translators: %d: line number in the file. */
-											esc_html__( 'Line %d', 'digitrix-wp-rescue' ),
+											esc_html__( 'Line %d', 'digitrix-site-rescue' ),
 											(int) $entry['line']
 										);
 										?>
@@ -302,18 +302,18 @@ class DWR_Admin {
 				<form method="post" class="dwr-clear-form">
 					<?php wp_nonce_field( 'dwr_clear_log' ); ?>
 					<input type="hidden" name="dwr_action" value="clear_log" />
-					<?php submit_button( __( 'Clear error log', 'digitrix-wp-rescue' ), 'delete', 'submit', false ); ?>
+					<?php submit_button( __( 'Clear error log', 'digitrix-site-rescue' ), 'delete', 'submit', false ); ?>
 				</form>
 			<?php endif; ?>
 
-			<h2><?php echo esc_html__( 'Site health checklist', 'digitrix-wp-rescue' ); ?></h2>
+			<h2><?php echo esc_html__( 'Site health checklist', 'digitrix-site-rescue' ); ?></h2>
 			<table class="widefat striped">
 				<thead>
 					<tr>
-						<th><?php echo esc_html__( 'Check', 'digitrix-wp-rescue' ); ?></th>
-						<th><?php echo esc_html__( 'Status', 'digitrix-wp-rescue' ); ?></th>
-						<th><?php echo esc_html__( 'Your site', 'digitrix-wp-rescue' ); ?></th>
-						<th><?php echo esc_html__( 'What it means', 'digitrix-wp-rescue' ); ?></th>
+						<th><?php echo esc_html__( 'Check', 'digitrix-site-rescue' ); ?></th>
+						<th><?php echo esc_html__( 'Status', 'digitrix-site-rescue' ); ?></th>
+						<th><?php echo esc_html__( 'Your site', 'digitrix-site-rescue' ); ?></th>
+						<th><?php echo esc_html__( 'What it means', 'digitrix-site-rescue' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -322,7 +322,7 @@ class DWR_Admin {
 							<td><strong><?php echo esc_html( $check['label'] ); ?></strong></td>
 							<td>
 								<span class="dwr-badge dwr-badge-<?php echo esc_attr( $check['status'] ); ?>">
-									<?php echo 'pass' === $check['status'] ? esc_html__( 'Pass', 'digitrix-wp-rescue' ) : esc_html__( 'Check this', 'digitrix-wp-rescue' ); ?>
+									<?php echo 'pass' === $check['status'] ? esc_html__( 'Pass', 'digitrix-site-rescue' ) : esc_html__( 'Check this', 'digitrix-site-rescue' ); ?>
 								</span>
 							</td>
 							<td><?php echo esc_html( $check['detail'] ); ?></td>
@@ -332,8 +332,8 @@ class DWR_Admin {
 				</tbody>
 			</table>
 
-			<h2><?php echo esc_html__( 'Speed quick info', 'digitrix-wp-rescue' ); ?></h2>
-			<p><?php echo esc_html__( 'Facts about this site only — WP Rescue does not invent speed scores. Use a tool such as PageSpeed Insights for measured timings.', 'digitrix-wp-rescue' ); ?></p>
+			<h2><?php echo esc_html__( 'Speed quick info', 'digitrix-site-rescue' ); ?></h2>
+			<p><?php echo esc_html__( 'Facts about this site only — Digitrix Site Rescue does not invent speed scores. Use a tool such as PageSpeed Insights for measured timings.', 'digitrix-site-rescue' ); ?></p>
 			<table class="widefat striped dwr-speed-table">
 				<tbody>
 					<?php foreach ( $speed_info as $row ) : ?>
@@ -345,18 +345,18 @@ class DWR_Admin {
 				</tbody>
 			</table>
 			<p>
-				<?php echo esc_html__( 'General guidance: every active plugin adds some code to load. If a plugin is unused, deactivating it is a safe, factual way to reduce load — there is no fixed "safe number" of plugins.', 'digitrix-wp-rescue' ); ?>
+				<?php echo esc_html__( 'General guidance: every active plugin adds some code to load. If a plugin is unused, deactivating it is a safe, factual way to reduce load — there is no fixed "safe number" of plugins.', 'digitrix-site-rescue' ); ?>
 			</p>
 
-			<h2><?php echo esc_html__( 'Settings', 'digitrix-wp-rescue' ); ?></h2>
+			<h2><?php echo esc_html__( 'Settings', 'digitrix-site-rescue' ); ?></h2>
 			<form method="post">
 				<?php wp_nonce_field( 'dwr_save_settings' ); ?>
 				<input type="hidden" name="dwr_action" value="save_settings" />
 				<label>
 					<input type="checkbox" name="dwr_logging_enabled" value="1" <?php checked( $logging_enabled ); ?> />
-					<?php echo esc_html__( 'Enable critical error logging', 'digitrix-wp-rescue' ); ?>
+					<?php echo esc_html__( 'Enable critical error logging', 'digitrix-site-rescue' ); ?>
 				</label>
-				<?php submit_button( __( 'Save settings', 'digitrix-wp-rescue' ) ); ?>
+				<?php submit_button( __( 'Save settings', 'digitrix-site-rescue' ) ); ?>
 			</form>
 		</div>
 		<?php

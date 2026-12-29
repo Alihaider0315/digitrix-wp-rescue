@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       WP Rescue — Critical Error Log & Site Health Guard — Digitrix
+ * Plugin Name:       Digitrix Site Rescue — Critical Error Log & Health Guard
  * Plugin URI:        https://digitrix.net
  * Description:       Logs WordPress fatal errors in plain language, shows the likely source, and gives a simple site health checklist.
  * Version:           1.0.0
@@ -8,7 +8,7 @@
  * Author URI:        https://digitrix.net
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       digitrix-wp-rescue
+ * Text Domain:       digitrix-site-rescue
  * Domain Path:       /languages
  * Requires at least: 6.0
  * Requires PHP:      7.4

@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall cleanup for WP Rescue.
+ * Uninstall cleanup for Digitrix Site Rescue.
  *
  * @package DigitrixWpRescue
  */

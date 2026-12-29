@@ -1,6 +1,6 @@
 <?php
 /**
- * Fatal error logger for WP Rescue.
+ * Fatal error logger for Digitrix Site Rescue.
  *
  * @package DigitrixWpRescue
  */
@@ -157,7 +157,7 @@ class DWR_Logger {
 	 */
 	public static function identify_source( $file ) {
 		if ( '' === $file ) {
-			return __( 'Unknown source', 'digitrix-wp-rescue' );
+			return __( 'Unknown source', 'digitrix-site-rescue' );
 		}
 
 		$normalised = wp_normalize_path( $file );
@@ -167,7 +167,7 @@ class DWR_Logger {
 			$rest = substr( $normalised, strlen( $plugins_dir ) );
 			$slug = strtok( $rest, '/' );
 			/* translators: %s: plugin folder name. */
-			return sprintf( __( 'Plugin: %s', 'digitrix-wp-rescue' ), $slug ? $slug : __( 'unknown plugin', 'digitrix-wp-rescue' ) );
+			return sprintf( __( 'Plugin: %s', 'digitrix-site-rescue' ), $slug ? $slug : __( 'unknown plugin', 'digitrix-site-rescue' ) );
 		}
 
 		$mu_dir = wp_normalize_path( WPMU_PLUGIN_DIR ) . '/';
@@ -175,7 +175,7 @@ class DWR_Logger {
 			$rest = substr( $normalised, strlen( $mu_dir ) );
 			$slug = strtok( $rest, '/' );
 			/* translators: %s: must-use plugin file or folder name. */
-			return sprintf( __( 'Must-use plugin: %s', 'digitrix-wp-rescue' ), $slug ? $slug : __( 'unknown', 'digitrix-wp-rescue' ) );
+			return sprintf( __( 'Must-use plugin: %s', 'digitrix-site-rescue' ), $slug ? $slug : __( 'unknown', 'digitrix-site-rescue' ) );
 		}
 
 		$content_dir = wp_normalize_path( WP_CONTENT_DIR ) . '/themes/';
@@ -183,14 +183,14 @@ class DWR_Logger {
 			$rest = substr( $normalised, strlen( $content_dir ) );
 			$slug = strtok( $rest, '/' );
 			/* translators: %s: theme folder name. */
-			return sprintf( __( 'Theme: %s', 'digitrix-wp-rescue' ), $slug ? $slug : __( 'unknown theme', 'digitrix-wp-rescue' ) );
+			return sprintf( __( 'Theme: %s', 'digitrix-site-rescue' ), $slug ? $slug : __( 'unknown theme', 'digitrix-site-rescue' ) );
 		}
 
 		if ( false !== strpos( $normalised, '/wp-admin/' ) || false !== strpos( $normalised, '/wp-includes/' ) ) {
-			return __( 'WordPress core', 'digitrix-wp-rescue' );
+			return __( 'WordPress core', 'digitrix-site-rescue' );
 		}
 
-		return __( 'Other file (not a plugin or theme)', 'digitrix-wp-rescue' );
+		return __( 'Other file (not a plugin or theme)', 'digitrix-site-rescue' );
 	}
 
 	/**
@@ -202,17 +202,17 @@ class DWR_Logger {
 	public static function error_type_label( $type ) {
 		switch ( (int) $type ) {
 			case E_ERROR:
-				return __( 'Fatal error (E_ERROR)', 'digitrix-wp-rescue' );
+				return __( 'Fatal error (E_ERROR)', 'digitrix-site-rescue' );
 			case E_PARSE:
-				return __( 'Parse error — usually a code syntax mistake (E_PARSE)', 'digitrix-wp-rescue' );
+				return __( 'Parse error — usually a code syntax mistake (E_PARSE)', 'digitrix-site-rescue' );
 			case E_CORE_ERROR:
-				return __( 'PHP core error (E_CORE_ERROR)', 'digitrix-wp-rescue' );
+				return __( 'PHP core error (E_CORE_ERROR)', 'digitrix-site-rescue' );
 			case E_COMPILE_ERROR:
-				return __( 'Compile error (E_COMPILE_ERROR)', 'digitrix-wp-rescue' );
+				return __( 'Compile error (E_COMPILE_ERROR)', 'digitrix-site-rescue' );
 			case E_USER_ERROR:
-				return __( 'User-triggered fatal error (E_USER_ERROR)', 'digitrix-wp-rescue' );
+				return __( 'User-triggered fatal error (E_USER_ERROR)', 'digitrix-site-rescue' );
 			default:
-				return __( 'Fatal error', 'digitrix-wp-rescue' );
+				return __( 'Fatal error', 'digitrix-site-rescue' );
 		}
 	}
 }

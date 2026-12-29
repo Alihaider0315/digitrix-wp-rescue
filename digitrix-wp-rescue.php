@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       WP Rescue — Critical Error Log & Site Health Guard — Digitrix
  * Plugin URI:        https://digitrix.net
- * Description:       Logs WordPress fatal ("critical") errors in plain language, shows which plugin or theme caused them, and gives you a simple site health checklist.
+ * Description:       Logs WordPress fatal errors in plain language, shows the likely source, and gives a simple site health checklist.
  * Version:           1.0.0
  * Author:            Digitrix
  * Author URI:        https://digitrix.net

@@ -1,8 +1,8 @@
 === WP Rescue — Critical Error Log & Site Health Guard — Digitrix ===
-Contributors: digitrix
+Contributors: digitrixplugins
 Tags: critical error, error log, fatal error, site health, troubleshooting
 Requires at least: 6.0
-Tested up to: 6.7
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
@@ -19,6 +19,10 @@ When WordPress shows **"There has been a critical error on this website"**, it r
 * **Site health checklist** — PHP version, WordPress version, memory limit, debug mode, permalink structure, persistent object cache and registered image sizes, each marked Pass / Check this with a simple explanation.
 * **Speed quick info** — factual information only (active plugin count, active theme, object cache status). WP Rescue does not invent speed scores.
 * **You stay in control** — logging can be switched off and the log cleared at any time. Both actions require the `manage_options` capability and a nonce.
+
+== Privacy and external services ==
+
+This plugin contacts no external service, contains no tracking, and sends no data anywhere. Error log entries (time, message, file and line) are stored only in your own site's database, are visible only to administrators, and can be cleared at any time from Tools → WP Rescue.
 
 == Installation ==
 
